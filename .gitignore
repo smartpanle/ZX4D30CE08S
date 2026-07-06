@@ -1,0 +1,7 @@
+**/squareline/backup/**
+**/squareline/autosave/**
+
+
+**/build/**
+.cache/**
+managed_components/**

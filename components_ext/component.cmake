@@ -1,0 +1,6 @@
+add_definitions(-DSDK_USER_VERSION="v1.0.0")
+
+list(APPEND EXTRA_COMPONENT_DIRS 
+    $ENV{USER_COMPONENT_PATH}/.
+)
+

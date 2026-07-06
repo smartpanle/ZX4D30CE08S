@@ -1,0 +1,55 @@
+NOTICE: [1/44] esp_lcd_ek79007 (2.0.2) (/home/qmsd/esp_project/work_project/zx4d30ce08s-v13/components/display/lcd/esp_lcd_ek79007)
+NOTICE: [2/44] espressif/button (4.2.0)
+NOTICE: [3/44] espressif/cjson (1.7.19~2)
+NOTICE: [4/44] espressif/cmake_utilities (0.5.3)
+NOTICE: [5/44] espressif/eppp_link (1.1.5)
+NOTICE: [6/44] espressif/esp-boost (0.3.1)
+NOTICE: [7/44] espressif/esp-dsp (1.4.12)
+NOTICE: [8/44] espressif/esp-lib-utils (0.3.0)
+NOTICE: [9/44] espressif/esp-sr (2.0.3)
+NOTICE: [10/44] espressif/esp_audio_codec (2.2.1)
+NOTICE: [11/44] espressif/esp_audio_effects (1.0.2)
+NOTICE: [12/44] espressif/esp_audio_simple_player (0.9.3)
+NOTICE: [13/44] espressif/esp_brookesia (0.6.0-beta2) (/home/qmsd/esp_project/work_project/zx4d30ce08s-v13/components/espressif__esp_brookesia)
+NOTICE: [14/44] espressif/esp_lcd_ek79007 (2.0.2) (/home/qmsd/esp_project/work_project/zx4d30ce08s-v13/components/display/lcd/esp_lcd_ek79007)
+NOTICE: [15/44] espressif/esp_lcd_gc9a01 (2.0.4)
+NOTICE: [16/44] espressif/esp_lcd_ili9341 (2.0.2)
+NOTICE: [17/44] espressif/esp_lcd_st77916 (2.0.2) (/home/qmsd/esp_project/work_project/zx4d30ce08s-v13/components/display/lcd/esp_lcd_st77916)
+NOTICE: [18/44] espressif/esp_lcd_touch (1.2.1)
+NOTICE: [19/44] espressif/esp_lcd_touch_cst816s (1.1.1~1)
+NOTICE: [20/44] espressif/esp_lcd_touch_gt1151 (1.1.0~1)
+NOTICE: [21/44] espressif/esp_lcd_touch_gt911 (1.2.0~2)
+NOTICE: [22/44] espressif/esp_lv_decoder (0.4.3)
+NOTICE: [23/44] espressif/esp_lv_fs (1.0.1)
+NOTICE: [24/44] espressif/esp_lvgl_adapter (0.4.3)
+NOTICE: [25/44] espressif/esp_mmap_assets (1.3.2)
+NOTICE: [26/44] espressif/esp_new_jpeg (1.0.2)
+NOTICE: [27/44] espressif/esp_serial_slave_link (1.1.2)
+NOTICE: [28/44] espressif/esp_tinyusb (1.7.6~2)
+NOTICE: [29/44] espressif/esp_websocket_client (1.7.0)
+NOTICE: [30/44] espressif/esp_wifi_remote (1.5.1)
+NOTICE: [31/44] espressif/freetype (2.14.2)
+NOTICE: [32/44] espressif/gmf_ai_audio (0.6.2)
+NOTICE: [33/44] espressif/gmf_audio (0.6.3)
+NOTICE: [34/44] espressif/gmf_misc (0.6.1)
+NOTICE: [35/44] espressif/ip101 (1.0.0)
+NOTICE: [36/44] espressif/knob (1.1.0)
+NOTICE: [37/44] espressif/libpng (1.6.58)
+NOTICE: [38/44] espressif/tinyusb (0.19.0~3)
+NOTICE: [39/44] espressif/usb (1.4.0)
+NOTICE: [40/44] espressif/wifi_remote_over_eppp (0.3.2)
+NOTICE: [41/44] espressif/zlib (1.3.2)
+NOTICE: [42/44] espressif2022/image_player (1.1.1)
+NOTICE: [43/44] joltwallet/littlefs (1.20.4)
+NOTICE: [44/44] idf (6.0.1)
+-- BUTTON: 4.2.0
+-- LVGL version: 9.4.0
+-- ESP_MMAP_ASSETS: 1.3.2
+-- ESP_LV_FS: 1.0.1
+-- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.1")
+-- KNOB: 1.1.0
+-- ESP_LCD_EK79007: 2.0.2
+-- ESP_LCD_GC9A01: 2.0.4
+-- ESP_LCD_ILI9341: 2.0.2
+-- ESP_LCD_ST77916: 2.0.2
+-- ESP_BROOKESIA: 0.6.0

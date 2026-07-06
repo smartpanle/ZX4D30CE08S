@@ -1,0 +1,5 @@
+# IDF Component Manager Manifest File
+dependencies:
+  espressif/esp_tinyusb: "^1.2"
+  espressif/usb: "*"
+  idf: ">=6.0.0"

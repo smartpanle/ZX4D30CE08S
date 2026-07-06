@@ -1,0 +1,72 @@
+menu "Hardware Configuration"
+
+choice EXAMPLE_DISPLAY_ROTATION
+    prompt "Display Rotation"
+    default EXAMPLE_DISPLAY_ROTATION_0
+    help
+        Select the rotation applied to both the LCD panel and the touch controller
+        so that LVGL coordinates match the screen orientation.
+
+config EXAMPLE_DISPLAY_ROTATION_0
+    bool "Rotate 0 degrees"
+
+config EXAMPLE_DISPLAY_ROTATION_90
+    bool "Rotate 90 degrees clockwise"
+
+config EXAMPLE_DISPLAY_ROTATION_180
+    bool "Rotate 180 degrees"
+
+config EXAMPLE_DISPLAY_ROTATION_270
+    bool "Rotate 270 degrees clockwise"
+
+endchoice
+
+menu "Board pins & LCD backlight"
+    
+    choice CUSTOM_BOARD_LCD_BACKLIGHT_MODE
+        prompt "LCD backlight control"
+        default CUSTOM_BOARD_LCD_BACKLIGHT_PWM
+        help
+            GPIO: 数字开关（亮度 API 中仅 0 与 100% 有意义）。
+            PWM: LEDC 固定 25kHz，亮度 0–100% 线性映射占空比（引脚见 custom_board.h 的 BOARD_PIN_BLED）。
+
+        config CUSTOM_BOARD_LCD_BACKLIGHT_GPIO
+            bool "GPIO on/off"
+
+        config CUSTOM_BOARD_LCD_BACKLIGHT_PWM
+            bool "PWM (LEDC)"
+
+    endchoice
+
+    choice CUSTOM_BOARD_LCD_BACKLIGHT_GPIO_LEVEL
+        prompt "GPIO backlight active level"
+        depends on CUSTOM_BOARD_LCD_BACKLIGHT_GPIO
+        default CUSTOM_BOARD_LCD_BACKLIGHT_GPIO_ACTIVE_HIGH
+        help
+            与高有效/低有效背光使能或开关器件一致。
+
+        config CUSTOM_BOARD_LCD_BACKLIGHT_GPIO_ACTIVE_HIGH
+            bool "Active high (1 = on)"
+
+        config CUSTOM_BOARD_LCD_BACKLIGHT_GPIO_ACTIVE_LOW
+            bool "Active low (0 = on)"
+
+    endchoice
+
+    config CUSTOM_BOARD_LCD_DEFAULT_BRIGHTNESS
+        int "Default backlight brightness at init (0-100)"
+        range 0 100
+        default 100
+        help
+            hw_lcd_init 完成打开背光时使用。运行时可调用 hw_board_backlight_set_percent()。
+
+    config CUSTOM_BOARD_LCD_BACKLIGHT_PWM_INVERT
+        bool "Invert PWM output (low-active drive)"
+        depends on CUSTOM_BOARD_LCD_BACKLIGHT_PWM
+        default n
+        help
+            若背光由低有效器件驱动，可勾选以翻转 PWM 输出极性。
+
+endmenu
+
+endmenu

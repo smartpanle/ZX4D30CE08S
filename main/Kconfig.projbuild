@@ -1,0 +1,112 @@
+menu "Example Configuration"
+
+    menu "SD/MMC Example Configuration"
+        config EXAMPLE_FORMAT_IF_MOUNT_FAILED
+            bool "Format the card if mount failed"
+            default n
+
+        config EXAMPLE_FORMAT_SD_CARD
+            bool "Force format SD card"
+            default n
+
+        choice
+            prompt "SDMMC bus width"
+            default EXAMPLE_SDMMC_BUS_WIDTH_4
+            config EXAMPLE_SDMMC_BUS_WIDTH_4
+                bool "4-bit"
+            config EXAMPLE_SDMMC_BUS_WIDTH_1
+                bool "1-bit"
+        endchoice
+
+        choice
+            prompt "SDMMC speed"
+            default EXAMPLE_SDMMC_SPEED_HS
+            config EXAMPLE_SDMMC_SPEED_DS
+                bool "Default speed"
+            config EXAMPLE_SDMMC_SPEED_HS
+                bool "High speed (50 MHz)"
+            config EXAMPLE_SDMMC_SPEED_UHS_I_SDR50
+                bool "UHS-I SDR50"
+            config EXAMPLE_SDMMC_SPEED_UHS_I_DDR50
+                bool "UHS-I DDR50"
+        endchoice
+
+        config EXAMPLE_IS_UHS1
+            bool
+            default y if EXAMPLE_SDMMC_SPEED_UHS_I_SDR50 || EXAMPLE_SDMMC_SPEED_UHS_I_DDR50
+            default n
+
+        config EXAMPLE_PIN_CMD
+            int "SDMMC CMD Pin"
+            default 44
+            range 0 56
+            depends on SOC_SDMMC_USE_GPIO_MATRIX
+
+        config EXAMPLE_PIN_CLK
+            int "SDMMC CLK Pin"
+            default 43
+            range 0 56
+            depends on SOC_SDMMC_USE_GPIO_MATRIX
+
+        config EXAMPLE_PIN_D0
+            int "SDMMC D0 Pin"
+            default 39
+            range 0 56
+            depends on SOC_SDMMC_USE_GPIO_MATRIX
+
+        config EXAMPLE_PIN_D1
+            int "SDMMC D1 Pin"
+            default 40
+            range 0 56
+            depends on SOC_SDMMC_USE_GPIO_MATRIX
+
+        config EXAMPLE_PIN_D2
+            int "SDMMC D2 Pin"
+            default 41
+            range 0 56
+            depends on SOC_SDMMC_USE_GPIO_MATRIX
+
+        config EXAMPLE_PIN_D3
+            int "SDMMC D3 Pin"
+            default 42
+            range 0 56
+            depends on SOC_SDMMC_USE_GPIO_MATRIX
+
+        config EXAMPLE_SD_CD_ENABLE
+            bool "Enable SD card detect (CD/DET) and hotplug monitor"
+            default n
+            help
+                Use GPIO CD/DET for presence check and a background task to mount/unmount on insert/remove.
+                Set EXAMPLE_PIN_SD_CD to -1 to disable (same as old behavior: always attempt mount).
+
+        config EXAMPLE_PIN_SD_CD
+            int "GPIO for SD card detect (CD/DET, -1 = disabled)"
+            default -1
+            range -1 56
+            depends on SOC_SDMMC_USE_GPIO_MATRIX
+            help
+                Typical micro-SD: CD pulled up, inserted shorts to GND -> use EXAMPLE_SD_CD_INSERTED_LOW=y.
+                Set to your schematic net SD_DET / CD MCU pin.
+
+        config EXAMPLE_SD_CD_INSERTED_LOW
+            bool "Card inserted when CD GPIO reads LOW"
+            default y
+            depends on EXAMPLE_SD_CD_ENABLE
+            help
+                Matches common socket wiring: pull-up on CD, inserted = switch to GND = low.
+
+        config EXAMPLE_DEBUG_PIN_CONNECTIONS
+            bool "Debug pin connections"
+            default n
+
+        config EXAMPLE_SD_PWR_CTRL_LDO_INTERNAL_IO
+            bool "Use on-chip LDO power control"
+            default y
+
+        config EXAMPLE_SD_PWR_CTRL_LDO_IO_ID
+            int "On-chip LDO IO ID"
+            default 4
+            range 0 4
+            depends on EXAMPLE_SD_PWR_CTRL_LDO_INTERNAL_IO
+    endmenu
+endmenu
