@@ -13,7 +13,6 @@ set(main_requires
     qmsd_network
     custom_board
     joltwallet__littlefs
-    # esp_brookesia
     esp_http_client
     lwip
 )

@@ -124,24 +124,6 @@ static esp_err_t app_ldo_init(void)
 #endif
 }
 
-static void wifi_init(void)
-{
-    gpio_config_t config = {
-        .pin_bit_mask = 1ULL << WIFI_EN_PIN,
-        .mode = GPIO_MODE_OUTPUT,
-        .pull_up_en = GPIO_PULLUP_DISABLE,
-        .pull_down_en = GPIO_PULLDOWN_DISABLE,
-        .intr_type = GPIO_INTR_DISABLE,
-    };
-    gpio_config(&config);
-    gpio_set_level(WIFI_EN_PIN, 1);
-    vTaskDelay(pdMS_TO_TICKS(100));
-    // gpio_set_level(WIFI_EN_PIN, 0);
-    // vTaskDelay(pdMS_TO_TICKS(100));
-    // gpio_set_level(WIFI_EN_PIN, 1);
-    // vTaskDelay(pdMS_TO_TICKS(500));
-}
-
 static void sdcard_pwr_enable(void)
 {
     gpio_config_t config = {
@@ -178,8 +160,6 @@ void app_main(void)
     storage_nvs_init();
     littlefs_init();
     (void)connect_success_cb;
-    /* esp-hosted 会去自动拉高wifi的power */
-    // wifi_init();
 
     /* esp-hosted 初始化 */
     extern void esp_hosted_init(void);
