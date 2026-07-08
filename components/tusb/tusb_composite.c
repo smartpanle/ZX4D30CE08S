@@ -88,97 +88,12 @@ void tinyusb_cdc_line_state_changed_callback(int itf, cdcacm_event_t *event)
     ESP_LOGI(TAG, "Line state changed on channel %d: DTR:%d, RTS:%d", itf, dtr, rts);
 }
 
-static void storage_mount_changed_cb(tinyusb_msc_event_t *event)
-{
-    ESP_LOGI(TAG, "Storage mounted to application: %s", event->mount_changed_data.is_mounted ? "Yes" : "No");
-}
-
-static esp_err_t storage_init_sdmmc(sdmmc_card_t **card)
-{
-    esp_err_t ret = ESP_OK;
-    bool host_init = false;
-    sdmmc_card_t *sd_card;
-
-    ESP_LOGI(TAG, "Initializing SDCard");
-
-    sdmmc_host_t host = SDMMC_HOST_DEFAULT();
-    host.max_freq_khz = 27000;
-
-    // gpio_pad_select_gpio(SD_POWER_PIN);
-    // gpio_set_direction(SD_POWER_PIN, GPIO_MODE_OUTPUT);
-    // gpio_set_level(SD_POWER_PIN, 1);
-    // vTaskDelay(pdMS_TO_TICKS(100));
-    // gpio_set_level(SD_POWER_PIN, 0);
-    // vTaskDelay(pdMS_TO_TICKS(100));
-
-    sdmmc_slot_config_t slot_config = SDMMC_SLOT_CONFIG_DEFAULT();
-    slot_config.width = 4;
-    slot_config.clk = SD_CLK_PIN;
-    slot_config.cmd = SD_CMD_PIN;
-    slot_config.d0 = SD_D0_PIN;
-    slot_config.d1 = SD_D1_PIN;
-    slot_config.d2 = SD_D2_PIN;
-    slot_config.d3 = SD_D3_PIN;
-
-    // not using ff_memalloc here, as allocation in internal RAM is preferred
-    sd_card = (sdmmc_card_t *)malloc(sizeof(sdmmc_card_t));
-    ESP_GOTO_ON_FALSE(sd_card, ESP_ERR_NO_MEM, clean, TAG, "could not allocate new sdmmc_card_t");
-
-    ESP_GOTO_ON_ERROR((*host.init)(), clean, TAG, "Host Config Init fail");
-    host_init = true;
-
-    ESP_GOTO_ON_ERROR(sdmmc_host_init_slot(host.slot, (const sdmmc_slot_config_t *)&slot_config), clean, TAG, "Host init slot fail");
-
-    while (sdmmc_card_init(&host, sd_card))
-    {
-        ESP_LOGE(TAG, "The detection pin of the slot is disconnected(Insert uSD card). Retrying...");
-        vTaskDelay(pdMS_TO_TICKS(3000));
-    }
-
-    // Card has been initialized, print its properties
-    sdmmc_card_print_info(stdout, sd_card);
-    *card = sd_card;
-
-    return ESP_OK;
-
-clean:
-    if (host_init)
-    {
-        if (host.flags & SDMMC_HOST_FLAG_DEINIT_ARG)
-        {
-            host.deinit_p(host.slot);
-        }
-        else
-        {
-            (*host.deinit)();
-        }
-    }
-    if (sd_card)
-    {
-        free(sd_card);
-        sd_card = NULL;
-    }
-    return ret;
-}
-
 void tinyusb_init(void *arg)
 {
     // Create FreeRTOS primitives
     app_queue = xQueueCreate(5, sizeof(app_message_t));
     assert(app_queue);
     app_message_t msg;
-
-    // static sdmmc_card_t* card = NULL;
-    // ESP_ERROR_CHECK(storage_init_sdmmc(&card));
-
-    // const tinyusb_msc_sdmmc_config_t config_sdmmc = {
-    //     .card = card,
-    //     .callback_mount_changed = storage_mount_changed_cb, /* First way to register the callback. This is while initializing the storage. */
-    //     .mount_config.max_files = 5,
-    // };
-    // ESP_ERROR_CHECK(tinyusb_msc_storage_init_sdmmc(&config_sdmmc));
-    // ESP_LOGI(TAG, "Initializing storage...");
-    // ESP_ERROR_CHECK(tinyusb_msc_storage_mount(BASE_PATH));
 
     ESP_LOGI(TAG, "USB Composite initialization");
     const tinyusb_config_t tusb_cfg = {
