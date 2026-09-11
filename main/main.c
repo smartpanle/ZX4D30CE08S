@@ -239,6 +239,7 @@ void app_main(void)
     if (esp_lv_adapter_lock(-1) == ESP_OK) {
         lv_display_set_default(disp);
         lv_demo_benchmark();
+        // lv_demo_widgets();
         esp_lv_adapter_unlock();
     } else {
         ESP_LOGE(TAG, "esp_lv_adapter_lock failed, skip main UI");

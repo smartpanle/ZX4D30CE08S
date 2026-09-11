@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange)](LICENSE)
 [![Firmware Version](https://img.shields.io/badge/version-v0.0.1-lightgrey)](CMakeLists.txt)
 
-基于 **ESP-IDF v6.0**、面向 **ESP32-P4** 的 ZX4D30CE40S-V13 智能显示模组固件。集成了 5 寸 800×480 RGB 液晶屏、LVGL 9.4 UI 框架、esp-hosted 双芯片 WiFi 方案，以及 SD 卡、LittleFS、OTA 升级、调试终端等完整外设生态。
+基于 **ESP-IDF v6.0.1**、面向 **ESP32-P4** 的 ZX4D30CE40S-V13 智能显示模组固件。集成了 5 寸 800×480 RGB 液晶屏、LVGL 9.4 UI 框架、esp-hosted 双芯片 WiFi 方案，以及 SD 卡、LittleFS、OTA 升级、调试终端等完整外设生态。
 
 > CMake 工程名：`lcd_layer_blending` · 固件版本：`v0.0.1`
 
@@ -130,7 +130,7 @@ B4..B0 : D17..D13   （蓝色 5 位）
 └─────────────────────┼───────────────────────────┘
                       │ SDIO
 ┌─────────────────────▼───────────────────────────┐
-│              ESP32-C61（从机）                    │
+│              ESP32-C61/C5（从机）                 │
 │     network_adapter 固件（esp_hosted 从机侧）     │
 │    ┌──────────────────────────────────────┐      │
 │    │         Wi-Fi Station / SoftAP       │      │
@@ -239,15 +239,15 @@ zx4d30ce08s-v13/
 
 | 工具 | 版本 | 备注 |
 |------|------|------|
-| **ESP-IDF** | `v6.0`（tag） | 必须使用精确 tag，勿用 `master` 或 `v6.0-dev` |
+| **ESP-IDF** | `v6.0.1`（tag） | 必须使用精确 tag，勿用 `master` 或 `v6.0.1-dev` |
 | **Python** | 3.8+ | IDF 工具链自带 |
 | **CMake** | ≥ 3.16 | IDF 工具链自带 |
 | **Ninja** | 最新 | IDF 工具链自带 |
 
-### 安装 ESP-IDF v6.0
+### 安装 ESP-IDF v6.0.1
 
 ```bash
-git clone -b v6.0 --recursive https://github.com/espressif/esp-idf.git
+git clone -b v6.0.1 --recursive https://github.com/espressif/esp-idf.git
 cd esp-idf
 ./install.sh esp32p4
 . ./export.sh

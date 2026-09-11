@@ -2,12 +2,12 @@
 
 [中文版本](./README_CN.md)
 
-[![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v6.0-blue)](https://github.com/espressif/esp-idf)
+[![ESP-IDF](https://img.shields.io/badge/ESP--IDF-v6.0.1-blue)](https://github.com/espressif/esp-idf)
 [![LVGL](https://img.shields.io/badge/LVGL-9.4-green)](https://lvgl.io/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-orange)](LICENSE)
 [![Firmware Version](https://img.shields.io/badge/version-v0.0.1-lightgrey)](CMakeLists.txt)
 
-A production-ready firmware for the **ZX4D30CE40S-V13** smart display module, built on **ESP-IDF v6.0** targeting the **ESP32-P4**. Combines a vibrant 5-inch 800×480 RGB LCD, LVGL 9.4 UI framework, esp-hosted dual-chip WiFi, and a rich peripheral ecosystem — SD card, LittleFS, OTA updates, and a debug terminal — into a single, configurable codebase.
+A production-ready firmware for the **ZX4D30CE40S-V13** smart display module, built on **ESP-IDF v6.0.1** targeting the **ESP32-P4**. Combines a vibrant 5-inch 800×480 RGB LCD, LVGL 9.4 UI framework, esp-hosted dual-chip WiFi, and a rich peripheral ecosystem — SD card, LittleFS, OTA updates, and a debug terminal — into a single, configurable codebase.
 
 > **Project name** in CMake: `lcd_layer_blending` · **Firmware version**: `v0.0.1`
 
@@ -130,7 +130,7 @@ Full pin definitions live in [`components/custom_board/include/custom_board.h`](
 └─────────────────────┼───────────────────────────┘
                       │ SDIO
 ┌─────────────────────▼───────────────────────────┐
-│             ESP32-C61 (Slave)                    │
+│             ESP32-C61/C5 (Slave)                 │
 │    network_adapter firmware (esp_hosted slave)   │
 │    ┌──────────────────────────────────────┐      │
 │    │        Wi-Fi Station / SoftAP        │      │
@@ -191,7 +191,7 @@ Full pin definitions live in [`components/custom_board/include/custom_board.h`](
 ## Project Structure
 
 ```
-zx4d30ce08s-v13/
+zx4d30ce40s-v13/
 ├── main/                          # Application entry point
 │   ├── main.c                     # app_main(): hw init -> LVGL -> UI -> network -> terminal
 │   ├── CMakeLists.txt             # Component registration
@@ -238,15 +238,15 @@ zx4d30ce08s-v13/
 
 | Tool | Version | Notes |
 |------|---------|-------|
-| **ESP-IDF** | `v6.0` (tag) | Use the exact tag, not `master` or `v6.0-dev` |
+| **ESP-IDF** | `v6.0.1` (tag) | Use the exact tag, not `master` or `v6.0.1-dev` |
 | **Python** | 3.8+ | Included with IDF toolchain |
 | **CMake** | >= 3.16 | Included with IDF toolchain |
 | **Ninja** | latest | Included with IDF toolchain |
 
-### Install ESP-IDF v6.0
+### Install ESP-IDF v6.0.1
 
 ```bash
-git clone -b v6.0 --recursive https://github.com/espressif/esp-idf.git
+git clone -b v6.0.1 --recursive https://github.com/espressif/esp-idf.git
 cd esp-idf
 ./install.sh esp32p4
 . ./export.sh
@@ -310,6 +310,11 @@ The RGB timing parameters are hardcoded in `components/hw_init/lcd/lcd_init_rgb.
 #define HW_LCD_VSYNC            4
 #define HW_LCD_VBP              8
 #define HW_LCD_VFP              8
+```
+
+### Slave Chip Type Configuration
+```bash
+(Top) → Component config → Wi-Fi Remote → Enable Wi-Fi Remote component → choose slave target
 ```
 
 ### User Interface
